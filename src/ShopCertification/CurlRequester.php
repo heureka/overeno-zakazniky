@@ -60,7 +60,6 @@ class CurlRequester implements IRequester
             }
 
             $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-            curl_close($curl);
         } catch (RequesterException $e) {
             throw $e;
         } catch (\Exception $e) {
