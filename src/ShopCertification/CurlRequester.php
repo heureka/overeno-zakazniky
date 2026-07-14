@@ -60,12 +60,11 @@ class CurlRequester implements IRequester
             }
 
             $httpCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-            curl_close($curl);
         } catch (RequesterException $e) {
             throw $e;
         } catch (\Exception $e) {
             $result = empty($result) ? '' :  ', result: ' . $result;
-            throw new RequesterException('An error occurred during the transfer' . $result, null, $e);
+            throw new RequesterException('An error occurred during the transfer' . $result, 0, $e);
         }
 
         if ($httpCode !== 200) {
