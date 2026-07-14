@@ -64,7 +64,7 @@ class CurlRequester implements IRequester
             throw $e;
         } catch (\Exception $e) {
             $result = empty($result) ? '' :  ', result: ' . $result;
-            throw new RequesterException('An error occurred during the transfer' . $result, null, $e);
+            throw new RequesterException('An error occurred during the transfer' . $result, 0, $e);
         }
 
         if ($httpCode !== 200) {

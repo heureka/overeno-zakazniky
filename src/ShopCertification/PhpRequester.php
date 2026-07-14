@@ -80,7 +80,7 @@ class PhpRequester implements IRequester
             $result = empty($result) ? '' :  ', result: ' . $result;
             $message = 'An error occurred during the transfer' . $result . "\n\n"
                      . "Please consider installing cURL and it's PHP extension - it is recommended.";
-            throw new RequesterException($message, null, $e);
+            throw new RequesterException($message, 0, $e);
         }
 
         if ($httpCode !== 200) {
